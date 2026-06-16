@@ -1,1 +1,46 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+	color-scheme: light;
+	--page-background: #f3f4f6;
+	--ink: #0f172a;
+	--muted-ink: #475569;
+	--surface: rgba(255, 255, 255, 0.8);
+	--surface-strong: #ffffff;
+	--border: rgba(15, 23, 42, 0.12);
+	--shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+	--accent: #8b5cf6;
+	--success: #15803d;
+	--danger: #b91c1c;
+	--neutral: #64748b;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	min-height: 100%;
+}
+
+body {
+	margin: 0;
+	color: var(--ink);
+	font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', sans-serif;
+	background:
+		radial-gradient(circle at top left, rgba(139, 92, 246, 0.18), transparent 30%),
+		radial-gradient(circle at top right, rgba(20, 184, 166, 0.16), transparent 26%),
+		linear-gradient(180deg, #f8fafc 0%, var(--page-background) 100%);
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
+}
+
+h2,
+h3,
+h4 {
+	font-family: Georgia, 'Times New Roman', serif;
+}

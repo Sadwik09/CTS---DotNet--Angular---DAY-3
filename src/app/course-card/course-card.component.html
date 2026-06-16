@@ -1,0 +1,55 @@
+<article
+  class="course-card"
+  [ngClass]="cardClasses"
+  [ngStyle]="borderStyle"
+  [appHighlight]="course.highlightColor ?? 'lightblue'"
+>
+  <div class="course-card__header">
+    <div>
+      <p class="course-card__meta">Course {{ course.id }}</p>
+      <h3>{{ course.title }}</h3>
+    </div>
+
+    <div class="badge-slot" [ngSwitch]="course.gradeStatus">
+      <span *ngSwitchCase="'Passed'" class="badge badge--passed">Passed</span>
+      <span *ngSwitchCase="'Failed'" class="badge badge--failed">Failed</span>
+      <span *ngSwitchDefault class="badge badge--pending">Pending</span>
+    </div>
+  </div>
+
+  <div class="course-card__stats">
+    <div>
+      <span>Credits</span>
+      <strong>{{ course.credits | creditLabel }}</strong>
+    </div>
+    <div>
+      <span>Instructor</span>
+      <strong>{{ course.instructor }}</strong>
+    </div>
+    <div>
+      <span>Schedule</span>
+      <strong>{{ course.schedule }}</strong>
+    </div>
+  </div>
+
+  <p class="course-card__summary">{{ course.description }}</p>
+
+  <button type="button" class="toggle-button" (click)="toggleDetails()">
+    {{ isExpanded ? 'Hide details' : 'Show details' }}
+  </button>
+
+  <section *ngIf="isExpanded" class="course-card__details">
+    <div>
+      <span>Start date</span>
+      <strong>{{ course.startDate | date: 'mediumDate' }}</strong>
+    </div>
+    <div>
+      <span>Fee</span>
+      <strong>{{ course.fee | currency: 'USD' : 'symbol' }}</strong>
+    </div>
+    <div>
+      <span>Enrollment</span>
+      <strong>{{ course.enrolled ? 'Enrolled' : 'Not enrolled' }}</strong>
+    </div>
+  </section>
+</article>

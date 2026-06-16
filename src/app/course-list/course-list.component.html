@@ -1,0 +1,31 @@
+<section class="course-list">
+  <div class="course-list__header">
+    <div>
+      <p class="section-label">Course catalog</p>
+      <h2>Student course portal</h2>
+    </div>
+
+    <p class="section-note">Track by course ID to preserve card state and improve rendering.</p>
+  </div>
+
+  <div *ngIf="isLoading; else loadedCourses" class="loading-state">
+    <div class="loading-state__pulse"></div>
+    <p>Loading courses...</p>
+    <span>Please wait while the portal prepares the course catalog.</span>
+  </div>
+
+  <ng-template #loadedCourses>
+    <ng-container *ngIf="courses.length > 0; else noCourses">
+      <div class="course-grid">
+        <app-course-card
+          *ngFor="let course of courses; trackBy: trackCourseById"
+          [course]="course"
+        ></app-course-card>
+      </div>
+    </ng-container>
+  </ng-template>
+
+  <ng-template #noCourses>
+    <div class="empty-state">No courses available</div>
+  </ng-template>
+</section>
